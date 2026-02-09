@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    # Update host/port/service to your Oracle instance
+    url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+    username: ECOM
+    password: ecom_pwd
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+        format_sql: true
+    show-sql: true
+
+app:
+  jwt:
+    secret: "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_32+_CHARS"
+    expirationMinutes: 240
